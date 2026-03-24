@@ -2,6 +2,10 @@
 
 将 Shopify 模板 JSON 转换逻辑从硬编码重构为**数据库驱动的动态版本转换系统**。支持版本间互相转换，映射规则通过后台管理手动配置，核心转换引擎解耦为独立 JAR 可被其他系统集成。
 
+🎉 **最新更新**：
+- **自带经典映射规则**：数据库已预置并完整实现了旧版 `v1.0` 到新版 `v2.0` (如重构 main 下的 blocks、生成 `Gallery`/ `Details` 包装器结构、自动插入 `rating-stars` 组件等) 的业务转换逻辑！开箱即用。
+- **完善的提示说明**：前端界面各个抽象的配置字段已全部加入详情 Tooltip (?) 帮助说明，极大降低了使用门槛。
+
 ## 项目结构
 
 ```
@@ -21,6 +25,7 @@ theme-version-update-tools/
 ```bash
 mysql -u root -p < theme-converter-web/src/main/resources/schema.sql
 ```
+> **提示**：目前系统已成功接入旧版 HTML 工具的全面映射规则，执行过上述脚本或项目启动后即可在数据库中或在 Web 界面查看自动创建的 `v1.0` -> `v2.0` 配置项。
 
 ### 2. 修改数据库配置
 
@@ -54,17 +59,17 @@ npm run dev
 
 ---
 
-## 功能页面
+## 功能页面 (带详细字段 Tooltip)
 
 | 页面 | 路径 | 说明 |
 |------|------|------|
-| 模板转换 | `/convert` | 选择版本映射，粘贴 JSON 执行转换 |
-| 版本管理 | `/versions` | 管理主题版本（如 v1.0、v2.0） |
-| 版本映射 | `/version-mappings` | 配置哪个版本可以转到哪个版本 |
-| 类型映射 | `/type-mappings` | 配置 section 内 block type 的映射 |
-| 全局类型替换 | `/global-type-replacements` | 整个 JSON 中搜索替换 type 值 |
-| 嵌套规则 | `/nesting-rules` | 配置 block 嵌套重组的包装层 |
-| Block 注入 | `/block-injections` | 配置转换时自动插入的新 block |
+| 模板转换 | `/convert` | 选择预置映射（如 v1.0->v2.0），粘贴 JSON 执行升级 |
+| 版本管理 | `/versions` | 管理主题版本体系（如 v1.0、v2.0、dawn-13.0 等） |
+| 版本映射 | `/version-mappings` | 配置哪两个版本之间允许进行关联和数据转换 |
+| 类型映射 | `/type-mappings` | 针对特定 section（如 `main`）内旧 block type 到新 type 的映射 |
+| 全局类型替换 | `/global-type-replacements` | 整个 JSON 递归级搜索替换某个 type 值 (如 `collapsible_row` -> `collapsible-row`) |
+| 嵌套规则 | `/nesting-rules` | 处理复杂的 block 数组套卷逻辑，支持创建多级 Wrapper (如将旧组件移至 `Details` 内部) |
+| Block 注入 | `/block-injections` | 在固定锚点（如 `title` 之后）精准插入自定义属性的新 block (如 `rating-stars`) |
 
 ---
 
